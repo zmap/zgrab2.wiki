@@ -4,6 +4,7 @@ The MySQL module scans a MySQL server over TCP.
 
  * [[BaseFlags]]
  * [[TLSFlags]]
+ * `--verbose`: More verbose logging. This causes the outputs marked *Debug only* to be returned.
 
 # Scan
 
