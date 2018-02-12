@@ -1,4 +1,6 @@
 * Contributing
 	* [[Adding new modules]]
-		* [[scanner.go template]]
+		* [[Scanner details]]
+		* [[Integration test details]]
+		* [[Schema details]]
 * [[Protocols]]
