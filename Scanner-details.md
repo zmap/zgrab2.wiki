@@ -132,7 +132,7 @@ By convention, unless the "nil value" of a field must be represented (e.g. an in
 
 **TODO FIXME - omitting debug fields is currently not implemented**. Results can also optionally have a `zgrab` tag, which currently has one value defined: `"debug"`. If present (as in the `MyBoolean` field in the example above), this indicates that the field should only be included in the JSON output if the caller requested verbose output.
 
-The `ScanResult`'s JSON encoding must match its [[ZSchema definition]], and must have a database- and search-friendly form:
+The `ScanResult`'s JSON encoding must match its [[Schema details]], and must have a database- and search-friendly form:
 
  * No maps with unconstrained keys
    * If you have a `XXX map[string]someType`, the convention is to have a `UnknownXXX []struct { Key string; Value someType }` (see e.g. `extensions` and `unknown_extensions` in [schemas/zcrypto.py](https://github.com/zmap/zgrab2/blob/master/schemas/zcrypto.py#L266) and [zcrypto/x509/extensions.go](https://github.com/zmap/zcrypto/blob/master/x509/extensions.go#L682))
