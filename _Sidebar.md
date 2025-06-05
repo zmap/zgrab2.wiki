@@ -1,5 +1,6 @@
 * Contributing
-	* [[Adding new modules]]
+     * [[Performance Tuning]]
+     * [[Adding new modules]]
 		* [[Scanner details]]
 		* [[Integration test details]]
 		* [[Schema details]]
