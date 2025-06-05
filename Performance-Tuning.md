@@ -5,6 +5,12 @@ If you're not seeing acceptable scan performance from ZGrab, there's a number of
 ## Recommended Specs for Scanning Hosts
 While not everyone has a choice of which host they're scanning from, reducing the loss and latency of your connection is important for performance. We recommend scanning from a host with a wired, high bandwidth link to maximize performance.
 
+For reference, a ZGrab scan for `http` against the 10,000 top domains from my MacBook over WiFi in an office environment achieved pretty poor scan performance with 10 domains scanned per second. When you recorded network traffic through Wireshark, there was TCP retransmissions around 4%. This forces TCP to lower the bandwidth it's sending at and harms performance. This is in spite of my WiFi speeds being around 300 Mb/s, the lost packets and subsequent retransmissions meant we aren't fully utilizing the link.
+
+Using a server with a 1 Gb/s wired link saw 1,000 domains scanned per second with the same parameters.
+
+TLDR: Use the most stable, high bandwidth links you can. It makes a huge difference in performance.
+
 ## DNS Servers
 
 Having DNS servers that do not rate-limit and can support high volumes of lookups is critical for scan performance. It is even more imperative for modules like `http` or `ipp` that can have redirects. In some cases, a single target might be redirected to many other domain names, each of which needs to be looked up. For example, at the time of writing [passwords.google.com](passwords.google.com) was resolved after 7 HTML redirects. The outcome of this is that your DNS resolver will see many more DNS lookups than targets in some cases and it needs to be able to handle this load.
